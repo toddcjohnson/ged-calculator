@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Calculator body -->
+  <rect x="4" y="2" width="24" height="28" rx="4" fill="#2E6DB4"/>
+  <!-- Display area -->
+  <rect x="7" y="5" width="18" height="7" rx="2" fill="#1A3A5C"/>
+  <!-- Display text glow -->
+  <text x="24" y="11" font-family="monospace" font-size="5" fill="#E8A838" text-anchor="end">42</text>
+  <!-- Button dots -->
+  <rect x="8"  y="15" width="4" height="3" rx="1" fill="#FFFFFF" opacity="0.85"/>
+  <rect x="14" y="15" width="4" height="3" rx="1" fill="#FFFFFF" opacity="0.85"/>
+  <rect x="20" y="15" width="4" height="3" rx="1" fill="#E8A838"/>
+  <rect x="8"  y="20" width="4" height="3" rx="1" fill="#FFFFFF" opacity="0.85"/>
+  <rect x="14" y="20" width="4" height="3" rx="1" fill="#FFFFFF" opacity="0.85"/>
+  <rect x="20" y="19" width="4" height="7" rx="1" fill="#E8A838"/>
+  <rect x="8"  y="25" width="10" height="3" rx="1" fill="#FFFFFF" opacity="0.85"/>
+</svg>

@@ -1,0 +1,619 @@
+/* ═══════════════════════════════════════════════════════════
+   TI-84 Plus CE Calculator Skin
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Calculator body ─────────────────────────────────────── */
+.ti-body {
+  background: linear-gradient(170deg, #22283A 0%, #1A1D26 40%, #161920 100%);
+  border-radius: 14px 14px 40px 40px;
+  padding: 10px 10px 24px;
+  width: 320px;
+  box-shadow:
+    var(--shadow-ti),
+    inset 0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 -6px 20px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  user-select: none;
+}
+
+/* Side grip texture */
+.ti-body::before,
+.ti-body::after {
+  content: '';
+  position: absolute;
+  top: 60px;
+  bottom: 60px;
+  width: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.04) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  border-radius: 3px;
+}
+
+.ti-body::before { left: 4px; }
+.ti-body::after  { right: 4px; }
+
+/* ── Brand strip ─────────────────────────────────────────── */
+.ti-brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4px 6px 2px;
+}
+
+.ti-brand__name {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #7A8BA8;
+  text-transform: uppercase;
+}
+
+.ti-brand__model {
+  font-size: 7px;
+  color: #4A5570;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Screen bezel ────────────────────────────────────────── */
+.ti-screen-bezel {
+  background: #0D0F15;
+  border-radius: 6px;
+  padding: 6px;
+  margin: 0 2px;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.8),
+    inset 0 0 0 1px rgba(0,0,0,0.9),
+    0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* ── LCD Screen ──────────────────────────────────────────── */
+.ti-screen {
+  background: #C5D6A8;
+  border-radius: 3px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  /* Subtle LCD scanline effect */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      rgba(0,0,0,0.03) 1px,
+      rgba(0,0,0,0.03) 2px
+    );
+}
+
+/* Powered-off gradient reflection */
+.ti-screen::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+  pointer-events: none;
+  border-radius: 3px 3px 0 0;
+}
+
+/* ── Status bar (top of screen) ──────────────────────────── */
+.ti-screen__status {
+  background: #1C2D00;
+  color: #C5D6A8;
+  font-family: var(--font-ti);
+  font-size: 7.5px;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.ti-status__2nd {
+  color: #FFB800;
+  font-weight: 700;
+  font-size: 7px;
+}
+
+.ti-status__batt {
+  margin-left: auto;
+  color: #8FA870;
+  font-size: 6px;
+  letter-spacing: -1px;
+}
+
+/* ── Screen scroll/history area ──────────────────────────── */
+.ti-screen__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 6px 2px;
+  scrollbar-width: none;
+}
+
+.ti-screen__scroll::-webkit-scrollbar { display: none; }
+
+.ti-screen__history {
+  font-family: var(--font-ti);
+  font-size: 11px;
+  color: #3A5010;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-all;
+  min-height: 60px;
+}
+
+/* TI-84 style: expressions right-aligned, answers right-aligned */
+.ti-screen__history .ti-line {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2px;
+}
+
+.ti-screen__history .ti-line__expr {
+  text-align: right;
+  color: #3A5010;
+  font-size: 10px;
+}
+
+.ti-screen__history .ti-line__ans {
+  text-align: right;
+  color: #0A3080;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ── Current input line ──────────────────────────────────── */
+.ti-screen__current-line {
+  border-top: 1px solid rgba(0,0,0,0.15);
+  padding: 3px 6px 4px;
+  background: rgba(255,255,255,0.12);
+  flex-shrink: 0;
+}
+
+.ti-screen__current {
+  font-family: var(--font-ti);
+  font-size: 14px;
+  font-weight: bold;
+  color: #1A2800;
+  display: block;
+  text-align: right;
+  min-height: 20px;
+  word-break: break-all;
+}
+
+.ti-screen__current.is-error {
+  color: #8B1A00;
+  font-size: 11px;
+}
+
+/* ── Button rows ─────────────────────────────────────────── */
+.ti-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.ti-row--fn {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  margin-bottom: 2px;
+}
+
+.ti-row--control,
+.ti-row--alpha {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.ti-row--bottom {
+  margin-top: 2px;
+}
+
+.ti-spacer {
+  /* empty grid cell */
+}
+
+/* ── Base TI button ──────────────────────────────────────── */
+.ti-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 2px 5px;
+  min-height: 40px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-ti);
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+  border: none;
+  box-shadow:
+    0 3px 0 rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.ti-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  filter: brightness(1.2);
+}
+
+.ti-btn:focus-visible {
+  outline: 2px solid var(--ti-label-2nd);
+  outline-offset: 2px;
+}
+
+/* Main label */
+.ti-main {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ti-btn-text);
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* 2nd label (yellow, above button — shown via absolute position) */
+.ti-2nd-lbl {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--ti-label-2nd);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  font-family: var(--font-ti);
+  pointer-events: none;
+}
+
+/* ALPHA label (green, above button) */
+.ti-alpha-lbl {
+  position: absolute;
+  top: -13px;
+  right: 2px;
+  font-size: 7px;
+  font-weight: 600;
+  color: var(--ti-label-alpha);
+  font-family: var(--font-ti);
+  pointer-events: none;
+}
+
+/* When both 2nd and alpha labels exist, offset alpha to the right of 2nd */
+.ti-btn .ti-2nd-lbl ~ .ti-alpha-lbl {
+  top: -13px;
+  right: 2px;
+  left: auto;
+  transform: none;
+}
+
+/* ── Button color variants ───────────────────────────────── */
+.ti-btn--fn {
+  background: linear-gradient(180deg, #363B50 0%, #282D3F 100%);
+  min-height: 26px;
+  padding: 3px 2px 4px;
+  border-radius: 3px;
+}
+
+.ti-btn--fn .ti-main {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ti-btn--gray {
+  background: linear-gradient(180deg, #464C62 0%, #363C50 100%);
+}
+
+.ti-btn--gray:hover { filter: brightness(1.1); }
+
+.ti-btn--num {
+  background: linear-gradient(180deg, #555B72 0%, #434964 100%);
+}
+
+.ti-btn--num .ti-main {
+  font-size: 14px;
+  font-weight: 700;
+  color: #EAECF5;
+}
+
+.ti-btn--num:hover { filter: brightness(1.1); }
+
+.ti-btn--op {
+  background: linear-gradient(180deg, #545A70 0%, #424762 100%);
+}
+
+.ti-btn--op .ti-main {
+  font-size: 14px;
+  font-weight: 700;
+  color: #D8DAEC;
+}
+
+.ti-btn--2nd {
+  background: linear-gradient(180deg, #E8A81A 0%, #C48800 100%);
+  box-shadow: 0 3px 0 rgba(150,90,0,0.7), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.ti-btn--2nd .ti-main {
+  color: #1A1000;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.ti-btn--2nd:hover { filter: brightness(1.08); }
+
+.ti-btn--alpha {
+  background: linear-gradient(180deg, #0A9A4A 0%, #076830 100%);
+  box-shadow: 0 3px 0 rgba(0,60,20,0.7), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.ti-btn--alpha .ti-main {
+  color: #E0FFE8;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.ti-btn--alpha:hover { filter: brightness(1.08); }
+
+.ti-btn--clear {
+  background: linear-gradient(180deg, #9A2020 0%, #701414 100%);
+  box-shadow: 0 3px 0 rgba(80,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.ti-btn--clear .ti-main {
+  color: #FFE0E0;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ti-btn--enter {
+  background: linear-gradient(180deg, #2268C0 0%, #1450A0 100%);
+  box-shadow: 0 3px 0 rgba(0,30,80,0.7), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.ti-btn--enter .ti-main {
+  color: #E8F0FF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ti-btn--enter:hover { filter: brightness(1.1); }
+
+.ti-btn--on {
+  background: linear-gradient(180deg, #303550 0%, #22273C 100%);
+}
+
+.ti-btn--on .ti-main {
+  font-size: 10px;
+  font-weight: 800;
+  color: #A0B8D0;
+}
+
+.ti-btn--sm {
+  min-height: 32px;
+}
+
+.ti-btn--sm .ti-main {
+  font-size: 9px;
+}
+
+/* ── 2nd mode active state ───────────────────────────────── */
+.ti-body.is-2nd-active .ti-btn--2nd {
+  background: linear-gradient(180deg, #FFC840 0%, #E8A800 100%);
+  box-shadow: 0 3px 0 rgba(150,90,0,0.7), 0 0 12px rgba(232,168,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.ti-body.is-2nd-active #ti2ndIndicator::before {
+  content: '2nd';
+}
+
+/* ── Navigation D-pad row ────────────────────────────────── */
+.ti-dpad-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px;
+}
+
+.ti-dpad {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+/* Outer ring */
+.ti-dpad::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2A2F42, #1A1E2C);
+  box-shadow:
+    inset 0 3px 8px rgba(0,0,0,0.6),
+    0 2px 4px rgba(0,0,0,0.5),
+    inset 0 0 0 2px rgba(255,255,255,0.05);
+}
+
+.ti-dpad__btn {
+  position: absolute;
+  background: linear-gradient(180deg, #3A4058 0%, #2C3048 100%);
+  color: #B0BAD8;
+  font-size: 9px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+  z-index: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.ti-dpad__btn:active {
+  filter: brightness(1.3);
+  transform: scale(0.94);
+}
+
+.ti-dpad__btn:focus-visible {
+  outline: 2px solid var(--ti-label-2nd);
+  outline-offset: 1px;
+}
+
+/* Up button */
+.ti-dpad__up {
+  top: 4px; left: 50%;
+  transform: translateX(-50%);
+  width: 26px; height: 26px;
+  border-radius: 4px 4px 0 0;
+  clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+  background: linear-gradient(180deg, #4A5068, #383E58);
+}
+
+/* Down button */
+.ti-dpad__down {
+  bottom: 4px; left: 50%;
+  transform: translateX(-50%);
+  width: 26px; height: 26px;
+  border-radius: 0 0 4px 4px;
+  clip-path: polygon(0 0%, 50% 100%, 100% 0%);
+  background: linear-gradient(180deg, #383E58, #4A5068);
+}
+
+/* Left button */
+.ti-dpad__left {
+  left: 4px; top: 50%;
+  transform: translateY(-50%);
+  width: 26px; height: 26px;
+  border-radius: 4px 0 0 4px;
+  clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+  background: linear-gradient(90deg, #383E58, #4A5068);
+}
+
+/* Right button */
+.ti-dpad__right {
+  right: 4px; top: 50%;
+  transform: translateY(-50%);
+  width: 26px; height: 26px;
+  border-radius: 0 4px 4px 0;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+  background: linear-gradient(270deg, #383E58, #4A5068);
+}
+
+/* Center circle */
+.ti-dpad__center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #252A3C, #1C2030);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,0.5),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+  z-index: 2;
+}
+
+/* D-pad side buttons */
+.ti-dpad-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+/* ── Footer (steps link + mode badge) ────────────────────── */
+.ti-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 0;
+  min-height: 18px;
+}
+
+.ti-steps-link {
+  font-size: 9px;
+  color: var(--ti-label-2nd);
+  font-family: var(--font-ti);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: background var(--transition-fast);
+}
+
+.ti-steps-link:hover {
+  background: rgba(232,168,0,0.15);
+}
+
+.ti-mode-badge {
+  font-size: 8px;
+  color: #4A5570;
+  font-family: var(--font-ti);
+  letter-spacing: 0.06em;
+}
+
+/* ── Header override for dark theme ──────────────────────── */
+.app-header {
+  background: #0D0F15;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── History section ─────────────────────────────────────── */
+.history-section {
+  padding: 0 var(--space-6) var(--space-6);
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Calc-display backward compat (referenced in main.js) ── */
+/* main.js references #calcResult and #calcExpression which now live inside .ti-screen */
+/* No separate .calc-display needed */
+
+/* ── calc-tabs / calc-buttons hidden (replaced by ti-body) ── */
+.calc-tabs, .calc-buttons { display: none !important; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .ti-body {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 10px 10px 28px 28px;
+  }
+
+  .ti-btn {
+    min-height: 36px;
+  }
+
+  .ti-btn--num .ti-main,
+  .ti-btn--op .ti-main {
+    font-size: 12px;
+  }
+
+  .ti-dpad {
+    width: 76px;
+    height: 76px;
+  }
+
+  .history-section {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+}

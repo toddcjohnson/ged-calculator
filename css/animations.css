@@ -1,0 +1,122 @@
+/* ── Button press ripple ─────────────────────────────────── */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.4; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.calc-btn {
+  overflow: hidden;
+}
+
+.calc-btn .ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  width: 80px;
+  height: 80px;
+  margin-top: -40px;
+  margin-left: -40px;
+  animation: ripple 0.5s linear;
+  pointer-events: none;
+}
+
+/* ── Result update flash ─────────────────────────────────── */
+@keyframes resultFlash {
+  0%   { background: rgba(232,168,56,0.25); }
+  100% { background: transparent; }
+}
+
+.calc-display__result.did-update {
+  animation: resultFlash 0.4s ease;
+}
+
+/* ── Help panel context card update ─────────────────────── */
+@keyframes contextUpdate {
+  0%   { border-left: 4px solid var(--color-accent); }
+  100% { border-left: 4px solid transparent; }
+}
+
+.help-context-card.did-update {
+  animation: contextUpdate 0.6s ease;
+}
+
+/* ── Page load entrance ──────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.calculator-col {
+  animation: fadeUp 0.4s ease both;
+}
+
+.help-col {
+  animation: fadeUp 0.4s 0.1s ease both;
+}
+
+/* ── Tab switch ──────────────────────────────────────────── */
+@keyframes tabIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.calc-buttons:not(.is-hidden) {
+  animation: tabIn 0.18s ease;
+}
+
+/* ── Modal entrance (defined in help-panel.css, extended here) ── */
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Pulse for the "help updated" dot ───────────────────── */
+@keyframes helpPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,168,56,0.7); }
+  50%       { box-shadow: 0 0 0 6px rgba(232,168,56,0); }
+}
+
+.help-tab.did-update::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  margin-left: 5px;
+  vertical-align: middle;
+  animation: helpPulse 1s ease 2;
+}
+
+/* ── Correct answer bounce ───────────────────────────────── */
+@keyframes correctBounce {
+  0%, 100% { transform: scale(1); }
+  40%       { transform: scale(1.08); }
+  70%       { transform: scale(0.97); }
+}
+
+.practice-problem__input.is-correct {
+  animation: correctBounce 0.4s ease;
+}
+
+/* ── Shake for wrong answer ──────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%  { transform: translateX(-5px); }
+  40%  { transform: translateX(5px); }
+  60%  { transform: translateX(-3px); }
+  80%  { transform: translateX(3px); }
+}
+
+.practice-problem__input.is-wrong {
+  animation: shake 0.4s ease;
+}
+
+/* ── Reduce motion accessibility ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

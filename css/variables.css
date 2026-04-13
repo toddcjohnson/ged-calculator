@@ -1,0 +1,129 @@
+:root {
+  /* ── TI-84 Plus CE palette ─────────────────────────────── */
+  --ti-body:           #1A1D26;   /* main housing */
+  --ti-body-top:       #22263A;   /* upper housing */
+  --ti-body-mid:       #1E2230;   /* mid section */
+  --ti-bezel:          #0D0F15;   /* screen bezel */
+  --ti-screen-bg:      #CADAB0;   /* LCD green-grey */
+  --ti-screen-text:    #1C2D00;   /* dark text on screen */
+  --ti-screen-dim:     #6B7F50;   /* history/dim text */
+  --ti-screen-ans:     #0A3D8F;   /* ANS blue */
+  --ti-status-bg:      #1C2D00;   /* status bar fill */
+  --ti-status-text:    #CADAB0;   /* status bar text */
+
+  /* Button colors */
+  --ti-btn-gray:       #3E4355;   /* standard gray keys */
+  --ti-btn-gray-hover: #505570;
+  --ti-btn-dark:       #252935;   /* darker variant keys */
+  --ti-btn-dark-hover: #343852;
+  --ti-btn-fn:         #2C3045;   /* top function row */
+  --ti-btn-fn-hover:   #3A4060;
+  --ti-btn-nav:        #2F3448;   /* navigation/arrow keys */
+  --ti-btn-nav-hover:  #404763;
+  --ti-btn-2nd:        #D4940A;   /* 2nd key (yellow-gold) */
+  --ti-btn-2nd-hover:  #E8A81A;
+  --ti-btn-alpha:      #0A7A3D;   /* ALPHA key (green) */
+  --ti-btn-alpha-hover:#0D9B4E;
+  --ti-btn-enter:      #1A55A0;   /* ENTER key (blue) */
+  --ti-btn-enter-hover:#2268BC;
+  --ti-btn-clear:      #8B1A1A;   /* CLEAR key (red-dark) */
+  --ti-btn-clear-hover:#AB2020;
+  --ti-btn-on:         #222635;   /* ON key */
+  --ti-btn-on-hover:   #2E3449;
+
+  /* Button text */
+  --ti-btn-text:       #E8EAF2;
+  --ti-btn-text-dim:   #9BA3BC;
+  --ti-label-2nd:      #FFB800;   /* 2nd labels above buttons */
+  --ti-label-alpha:    #00CF60;   /* ALPHA labels above buttons */
+
+  /* Accent ring on nav circle */
+  --ti-nav-ring:       #4A5070;
+
+  /* ── App chrome (help panel side) ─────────────────────── */
+  --color-bg:          #12151E;
+  --color-bg-panel:    #1E2230;
+  --color-bg-modal:    #252A3A;
+  --color-surface:     #2A2F42;
+  --color-surface-alt: #333849;
+
+  --color-primary:     #4A80C4;
+  --color-primary-dark:#2E60A0;
+  --color-primary-light:#1A2D4A;
+
+  --color-accent:      #FFB800;
+  --color-accent-dark: #D49500;
+
+  --color-danger:      #E05555;
+  --color-danger-dark: #B83C3C;
+
+  --color-success:     #3DBF7A;
+  --color-success-light:#0E3020;
+
+  --color-text:        #E0E4F0;
+  --color-text-secondary:#A0A8C0;
+  --color-text-muted:  #606880;
+  --color-text-inverse:#0D0F15;
+
+  --color-border:      #3A4055;
+  --color-border-light:#2C3048;
+
+  /* Typography */
+  --font-ui:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ti:     'Courier New', Courier, monospace;
+
+  --text-xs:    0.68rem;
+  --text-sm:    0.82rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+  --text-3xl:   2rem;
+  --text-4xl:   2.5rem;
+
+  --weight-normal:  400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+  --weight-bold:    700;
+
+  --leading-tight:   1.2;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Sizing */
+  --ti-btn-size:      44px;
+  --ti-btn-fn-h:      28px;
+  --ti-screen-h:      180px;
+  --border-radius-sm: 4px;
+  --border-radius:    8px;
+  --border-radius-lg: 14px;
+  --border-radius-xl: 20px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --shadow:     0 2px 8px rgba(0,0,0,0.5);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.6);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.7);
+  --shadow-ti:  0 20px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
+
+  /* Transitions */
+  --transition-fast: 80ms ease;
+  --transition:      160ms ease;
+  --transition-slow: 300ms ease;
+
+  /* Z-index */
+  --z-panel:   10;
+  --z-modal:   100;
+  --z-overlay: 90;
+}

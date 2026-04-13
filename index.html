@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TI-84 Plus CE — GED Edition</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/calculator.css">
+  <link rel="stylesheet" href="css/help-panel.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Header ───────────────────────────────────────────── -->
+  <header class="app-header" role="banner">
+    <div class="app-header__logo">
+      <span class="app-header__title">TI-84 Plus CE</span>
+      <span class="app-header__subtitle">GED Math Companion</span>
+    </div>
+    <button class="header-help-btn" id="headerHelpBtn" aria-label="Open GED topics">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </button>
+  </header>
+
+  <main class="app-main" id="appMain">
+
+    <!-- ══ TI-84 Plus CE Body ══════════════════════════════ -->
+    <section class="calculator-col" aria-label="TI-84 Plus CE Calculator">
+      <div class="ti-body" id="tiBody">
+
+        <!-- Brand strip -->
+        <div class="ti-brand">
+          <span class="ti-brand__name">TI-84 Plus CE</span>
+          <span class="ti-brand__model">Texas Instruments</span>
+        </div>
+
+        <!-- ── Screen ──────────────────────────────────── -->
+        <div class="ti-screen-bezel">
+          <div class="ti-screen" role="region" aria-label="Calculator display">
+            <div class="ti-screen__status">
+              <span class="ti-status__mode" id="tiStatusMode">NORMAL</span>
+              <span class="ti-status__deg">DEG</span>
+              <span class="ti-status__2nd" id="ti2ndIndicator"></span>
+              <span class="ti-status__batt">▓▓▓</span>
+            </div>
+            <div class="ti-screen__scroll" id="tiScrollArea">
+              <div class="ti-screen__history" id="calcExpression" aria-live="polite" aria-label="Expression history"></div>
+            </div>
+            <div class="ti-screen__current-line">
+              <span class="ti-screen__current" id="calcResult" aria-live="assertive">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Top 5 function keys ────────────────────── -->
+        <div class="ti-row ti-row--fn" role="group" aria-label="Top function keys">
+          <button class="ti-btn ti-btn--fn" data-action="noop" data-help-key="digit">
+            <span class="ti-2nd-lbl">STAT PLOT</span>
+            <span class="ti-main">Y=</span>
+          </button>
+          <button class="ti-btn ti-btn--fn" data-action="noop" data-help-key="digit">
+            <span class="ti-2nd-lbl">TBLSET</span>
+            <span class="ti-main">WINDOW</span>
+          </button>
+          <button class="ti-btn ti-btn--fn" data-action="noop" data-help-key="digit">
+            <span class="ti-2nd-lbl">FORMAT</span>
+            <span class="ti-main">ZOOM</span>
+          </button>
+          <button class="ti-btn ti-btn--fn" data-action="noop" data-help-key="digit">
+            <span class="ti-2nd-lbl">CALC</span>
+            <span class="ti-main">TRACE</span>
+          </button>
+          <button class="ti-btn ti-btn--fn" data-action="noop" data-help-key="digit">
+            <span class="ti-2nd-lbl">TABLE</span>
+            <span class="ti-main">GRAPH</span>
+          </button>
+        </div>
+
+        <!-- ── Row: 2nd / MODE / DEL ──────────────────── -->
+        <div class="ti-row ti-row--control">
+          <button class="ti-btn ti-btn--2nd" id="ti2ndBtn" data-action="toggle2nd" aria-label="2nd function" aria-pressed="false">
+            <span class="ti-main">2nd</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="noop" data-help-key="digit">
+            <span class="ti-2nd-lbl">QUIT</span>
+            <span class="ti-alpha-lbl">F1</span>
+            <span class="ti-main">MODE</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="backspace" data-2nd-action="noop" data-help-key="clear" aria-label="Delete last character">
+            <span class="ti-2nd-lbl">INS</span>
+            <span class="ti-main">DEL</span>
+          </button>
+          <!-- spacer cells -->
+          <span class="ti-spacer"></span>
+          <span class="ti-spacer"></span>
+        </div>
+
+        <!-- ── Row: ALPHA / X,T,θ,n / STAT ───────────── -->
+        <div class="ti-row ti-row--alpha">
+          <button class="ti-btn ti-btn--alpha" id="tiAlphaBtn" data-action="toggleAlpha" aria-label="Alpha" aria-pressed="false">
+            <span class="ti-2nd-lbl">A-LOCK</span>
+            <span class="ti-main">ALPHA</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="pi" data-help-key="pi" aria-label="Pi / X,T,θ,n">
+            <span class="ti-2nd-lbl">LINK</span>
+            <span class="ti-alpha-lbl">π</span>
+            <span class="ti-main">X,T,θ,n</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="noop" data-help-key="digit">
+            <span class="ti-2nd-lbl">LIST</span>
+            <span class="ti-alpha-lbl">F2</span>
+            <span class="ti-main">STAT</span>
+          </button>
+          <span class="ti-spacer"></span>
+          <span class="ti-spacer"></span>
+        </div>
+
+        <!-- ── Row: MATH / APPS / PRGM / VARS / CLEAR ── -->
+        <div class="ti-row">
+          <button class="ti-btn ti-btn--gray" data-action="fractionEntry" data-help-key="fractionEntry" aria-label="Fraction entry / MATH">
+            <span class="ti-2nd-lbl">TEST</span>
+            <span class="ti-alpha-lbl">A</span>
+            <span class="ti-main">MATH</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="percentOf" data-help-key="percentOf" aria-label="% of / APPS">
+            <span class="ti-2nd-lbl">ANGLE</span>
+            <span class="ti-alpha-lbl">B</span>
+            <span class="ti-main">APPS</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="isOf" data-help-key="isOf" aria-label="is/of % / PRGM">
+            <span class="ti-2nd-lbl">DRAW</span>
+            <span class="ti-alpha-lbl">C</span>
+            <span class="ti-main">PRGM</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="memStore" data-2nd-action="memRecall" data-help-key="memory" aria-label="Store / VARS">
+            <span class="ti-2nd-lbl">DISTR</span>
+            <span class="ti-alpha-lbl">D</span>
+            <span class="ti-main">VARS</span>
+          </button>
+          <button class="ti-btn ti-btn--clear" data-action="clear" data-help-key="clear" aria-label="Clear">
+            <span class="ti-main">CLEAR</span>
+          </button>
+        </div>
+
+        <!-- ── D-Pad navigation cluster ───────────────── -->
+        <div class="ti-dpad-row">
+          <div class="ti-dpad" role="group" aria-label="Navigation">
+            <button class="ti-dpad__btn ti-dpad__up"    data-action="historyPrev" aria-label="Previous calculation">▲</button>
+            <button class="ti-dpad__btn ti-dpad__left"  data-action="noop"        aria-label="Left">◄</button>
+            <div class="ti-dpad__center" aria-hidden="true"></div>
+            <button class="ti-dpad__btn ti-dpad__right" data-action="noop"        aria-label="Right">►</button>
+            <button class="ti-dpad__btn ti-dpad__down"  data-action="historyNext" aria-label="Next calculation">▼</button>
+          </div>
+          <div class="ti-dpad-side">
+            <button class="ti-btn ti-btn--gray ti-btn--sm" data-action="tipCalc" data-help-key="tipCalc" aria-label="Tip calculator">
+              <span class="ti-2nd-lbl">FORMAT</span>
+              <span class="ti-main">TIP%</span>
+            </button>
+            <button class="ti-btn ti-btn--gray ti-btn--sm" data-action="percentChange" data-help-key="percentChange" aria-label="Percent change">
+              <span class="ti-2nd-lbl">TABLE</span>
+              <span class="ti-main">%CHG</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Row: x⁻¹ / SIN / COS / TAN / ^ ──────── -->
+        <div class="ti-row">
+          <button class="ti-btn ti-btn--gray" data-action="reciprocal" data-help-key="sqrt" aria-label="Reciprocal / x inverse">
+            <span class="ti-2nd-lbl">MATRIX</span>
+            <span class="ti-alpha-lbl">E</span>
+            <span class="ti-main">x⁻¹</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="sin" data-2nd-action="arcsin" data-help-key="sin" aria-label="Sine">
+            <span class="ti-2nd-lbl">SIN⁻¹</span>
+            <span class="ti-alpha-lbl">F</span>
+            <span class="ti-main">SIN</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="cos" data-2nd-action="arccos" data-help-key="cos" aria-label="Cosine">
+            <span class="ti-2nd-lbl">COS⁻¹</span>
+            <span class="ti-alpha-lbl">G</span>
+            <span class="ti-main">COS</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="tan" data-2nd-action="arctan" data-help-key="tan" aria-label="Tangent">
+            <span class="ti-2nd-lbl">TAN⁻¹</span>
+            <span class="ti-alpha-lbl">H</span>
+            <span class="ti-main">TAN</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="power" data-2nd-action="pi" data-help-key="power" aria-label="Power / Pi">
+            <span class="ti-2nd-lbl">π</span>
+            <span class="ti-alpha-lbl">I</span>
+            <span class="ti-main">^</span>
+          </button>
+        </div>
+
+        <!-- ── Row: x² / √ / ) / ( / ÷ ─────────────── -->
+        <div class="ti-row">
+          <button class="ti-btn ti-btn--gray" data-action="square" data-2nd-action="sqrt" data-help-key="square" aria-label="Square">
+            <span class="ti-2nd-lbl">√</span>
+            <span class="ti-alpha-lbl">J</span>
+            <span class="ti-main">x²</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="sqrt" data-2nd-action="cube" data-help-key="sqrt" aria-label="Square root">
+            <span class="ti-2nd-lbl">∛</span>
+            <span class="ti-alpha-lbl">K</span>
+            <span class="ti-main">√</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="parenClose" data-help-key="paren" aria-label="Close parenthesis">
+            <span class="ti-2nd-lbl">}</span>
+            <span class="ti-alpha-lbl">L</span>
+            <span class="ti-main">)</span>
+          </button>
+          <button class="ti-btn ti-btn--gray" data-action="parenOpen" data-help-key="paren" aria-label="Open parenthesis">
+            <span class="ti-2nd-lbl">{</span>
+            <span class="ti-alpha-lbl">M</span>
+            <span class="ti-main">(</span>
+          </button>
+          <button class="ti-btn ti-btn--op" data-action="operator" data-value="÷" data-help-key="divide" aria-label="Divide">
+            <span class="ti-2nd-lbl">e</span>
+            <span class="ti-alpha-lbl">N</span>
+            <span class="ti-main">÷</span>
+          </button>
+        </div>
+
+        <!-- ── Row: LOG / 7 / 8 / 9 / × ─────────────── -->
+        <div class="ti-row">
+          <button class="ti-btn ti-btn--gray" data-action="log" data-2nd-action="pow10" data-help-key="log" aria-label="Log base 10">
+            <span class="ti-2nd-lbl">10^x</span>
+            <span class="ti-alpha-lbl">O</span>
+            <span class="ti-main">LOG</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="7" data-help-key="digit" aria-label="7">
+            <span class="ti-alpha-lbl">U</span>
+            <span class="ti-main">7</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="8" data-help-key="digit" aria-label="8">
+            <span class="ti-alpha-lbl">V</span>
+            <span class="ti-main">8</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="9" data-help-key="digit" aria-label="9">
+            <span class="ti-alpha-lbl">W</span>
+            <span class="ti-main">9</span>
+          </button>
+          <button class="ti-btn ti-btn--op" data-action="operator" data-value="×" data-help-key="multiply" aria-label="Multiply">
+            <span class="ti-alpha-lbl">X</span>
+            <span class="ti-main">×</span>
+          </button>
+        </div>
+
+        <!-- ── Row: LN / 4 / 5 / 6 / − ──────────────── -->
+        <div class="ti-row">
+          <button class="ti-btn ti-btn--gray" data-action="ln" data-2nd-action="ex" data-help-key="ln" aria-label="Natural log">
+            <span class="ti-2nd-lbl">e^x</span>
+            <span class="ti-alpha-lbl">P</span>
+            <span class="ti-main">LN</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="4" data-help-key="digit" aria-label="4">
+            <span class="ti-alpha-lbl">Q</span>
+            <span class="ti-main">4</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="5" data-help-key="digit" aria-label="5">
+            <span class="ti-main">5</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="6" data-help-key="digit" aria-label="6">
+            <span class="ti-alpha-lbl">S</span>
+            <span class="ti-main">6</span>
+          </button>
+          <button class="ti-btn ti-btn--op" data-action="operator" data-value="−" data-help-key="subtract" aria-label="Subtract">
+            <span class="ti-alpha-lbl">T</span>
+            <span class="ti-main">−</span>
+          </button>
+        </div>
+
+        <!-- ── Row: STO▶ / 1 / 2 / 3 / + ────────────── -->
+        <div class="ti-row">
+          <button class="ti-btn ti-btn--gray" data-action="memStore" data-2nd-action="memRecall" data-help-key="memory" aria-label="Store to memory">
+            <span class="ti-2nd-lbl">RCL</span>
+            <span class="ti-alpha-lbl">R</span>
+            <span class="ti-main">STO▶</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="1" data-help-key="digit" aria-label="1">
+            <span class="ti-alpha-lbl">Y</span>
+            <span class="ti-main">1</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="2" data-help-key="digit" aria-label="2">
+            <span class="ti-alpha-lbl">Z</span>
+            <span class="ti-main">2</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="3" data-help-key="digit" aria-label="3">
+            <span class="ti-alpha-lbl">θ</span>
+            <span class="ti-main">3</span>
+          </button>
+          <button class="ti-btn ti-btn--op" data-action="operator" data-value="+" data-help-key="add" aria-label="Add">
+            <span class="ti-main">+</span>
+          </button>
+        </div>
+
+        <!-- ── Row: ON / 0 / . / (-) / ENTER ─────────── -->
+        <div class="ti-row ti-row--bottom">
+          <button class="ti-btn ti-btn--on" data-action="clear" data-help-key="clear" aria-label="ON / Clear all">
+            <span class="ti-main">ON</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="digit" data-value="0" data-help-key="digit" aria-label="0">
+            <span class="ti-main">0</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="decimal" data-help-key="decimal" aria-label="Decimal point">
+            <span class="ti-2nd-lbl">i</span>
+            <span class="ti-main">.</span>
+          </button>
+          <button class="ti-btn ti-btn--num" data-action="negate" data-2nd-action="recallAns" data-help-key="negate" aria-label="Negative / Ans">
+            <span class="ti-2nd-lbl">ANS</span>
+            <span class="ti-main">(-)</span>
+          </button>
+          <button class="ti-btn ti-btn--enter" data-action="equals" data-help-key="equals" aria-label="Enter / Equals">
+            <span class="ti-main">ENTER</span>
+          </button>
+        </div>
+
+        <!-- Steps/mode footer -->
+        <div class="ti-footer">
+          <button class="ti-steps-link" id="stepsBtn" hidden aria-label="Show step-by-step explanation">
+            How did I get this? ↗
+          </button>
+          <span class="ti-mode-badge" id="modeBadge" aria-live="polite"></span>
+        </div>
+
+      </div><!-- /ti-body -->
+    </section>
+
+    <!-- ── Help panel ──────────────────────────────────────── -->
+    <aside class="help-col" id="helpCol" aria-label="GED Help and learning resources">
+
+      <button class="help-toggle-bar" id="helpToggleBar" aria-label="Toggle help panel" aria-expanded="false" aria-controls="helpPanelInner">
+        <span class="drag-handle" aria-hidden="true"></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Help &amp; GED Topics
+      </button>
+
+      <div class="help-panel" id="helpPanelInner">
+        <div class="help-tabs" role="tablist" aria-label="Help sections">
+          <button class="help-tab is-active" role="tab" aria-selected="true"  data-help-tab="context"  aria-controls="helpContext">What is this?</button>
+          <button class="help-tab"           role="tab" aria-selected="false" data-help-tab="topics"   aria-controls="helpTopics">
+            GED Topics<span class="help-tab__badge" id="topicsBadge" hidden>12</span>
+          </button>
+          <button class="help-tab"           role="tab" aria-selected="false" data-help-tab="practice" aria-controls="helpPractice">Practice</button>
+        </div>
+
+        <div class="help-content is-active" id="helpContext" role="tabpanel">
+          <div class="help-context-card" id="helpContextCard">
+            <div class="help-context-card__icon" id="helpContextIcon">⌨️</div>
+            <h3 class="help-context-card__title" id="helpContextTitle">Welcome!</h3>
+            <p class="help-context-card__body" id="helpContextBody">Press any button on the calculator and I'll explain what it does with a GED example.</p>
+            <div class="help-context-card__example" id="helpContextExample" hidden>
+              <strong>Example:</strong>
+              <span id="helpContextExampleText"></span>
+            </div>
+            <div class="help-context-card__ged-tip" id="helpContextTip" hidden>
+              <span class="ged-tip-label">GED Tip</span>
+              <span id="helpContextTipText"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-content" id="helpTopics" role="tabpanel" aria-hidden="true">
+          <div class="topics-header">
+            <h2 class="topics-header__title">GED Math Topics</h2>
+            <p class="topics-header__sub">Tap any topic to learn more</p>
+          </div>
+          <div class="topics-list" id="topicsList" role="list"></div>
+        </div>
+
+        <div class="help-content" id="helpPractice" role="tabpanel" aria-hidden="true">
+          <div class="practice-header">
+            <h2 class="practice-header__title">GED Practice Problems</h2>
+            <p class="practice-header__sub">Try these — use the calculator!</p>
+          </div>
+          <div class="practice-list" id="practiceList"></div>
+          <button class="btn-new-problems" id="newProblemsBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            New Problems
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ── History strip ─────────────────────────────────────── -->
+  <section class="history-section" aria-label="Calculation history">
+    <div class="history-strip" id="historyStrip">
+      <div class="history-strip__header">
+        <span class="history-strip__title">History</span>
+        <button class="history-strip__clear" id="historyClearBtn" aria-label="Clear history">Clear</button>
+      </div>
+      <div class="history-strip__list" id="historyList" role="list" aria-label="Past calculations">
+        <p class="history-strip__empty" id="historyEmpty">No calculations yet.</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /app -->
+
+<!-- ── Overlay ────────────────────────────────────────────── -->
+<div class="overlay" id="overlay" role="presentation"></div>
+
+<!-- ── Fraction modal ─────────────────────────────────────── -->
+<div class="modal" id="fractionModal" role="dialog" aria-modal="true" aria-labelledby="fractionModalTitle" hidden>
+  <div class="modal__inner">
+    <div class="modal__header">
+      <h2 class="modal__title" id="fractionModalTitle">Enter a Fraction</h2>
+      <button class="modal__close" id="fractionModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="fraction-entry">
+        <div class="fraction-entry__preview" id="fractionPreview" aria-live="polite" aria-label="Fraction preview">
+          <span class="frac-preview__whole" id="fpWhole"></span>
+          <span class="frac-preview__stacked">
+            <span class="frac-preview__num" id="fpNum">?</span>
+            <span class="frac-preview__bar"></span>
+            <span class="frac-preview__den" id="fpDen">?</span>
+          </span>
+        </div>
+        <div class="fraction-entry__inputs">
+          <div class="frac-input-group">
+            <label for="fracWhole" class="frac-label">Whole number <span class="frac-label__opt">(optional)</span></label>
+            <input type="number" id="fracWhole" class="frac-input" placeholder="e.g. 2" min="0" inputmode="numeric">
+          </div>
+          <div class="frac-input-row">
+            <div class="frac-input-group">
+              <label for="fracNum" class="frac-label">Numerator</label>
+              <input type="number" id="fracNum" class="frac-input" placeholder="e.g. 3" min="0" inputmode="numeric" required>
+            </div>
+            <div class="frac-divider" aria-hidden="true">—</div>
+            <div class="frac-input-group">
+              <label for="fracDen" class="frac-label">Denominator</label>
+              <input type="number" id="fracDen" class="frac-input" placeholder="e.g. 4" min="1" inputmode="numeric" required>
+            </div>
+          </div>
+        </div>
+        <p class="fraction-entry__hint">Example: "2 and 3/4" → Whole: 2, Num: 3, Den: 4</p>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="btn-secondary" id="fractionCancel">Cancel</button>
+      <button class="btn-primary" id="fractionConfirm">Use this fraction →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Wizard modal ───────────────────────────────────────── -->
+<div class="modal" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizardModalTitle" hidden>
+  <div class="modal__inner">
+    <div class="modal__header">
+      <h2 class="modal__title" id="wizardModalTitle">Calculate</h2>
+      <button class="modal__close" id="wizardModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body" id="wizardModalBody"></div>
+    <div class="modal__footer">
+      <button class="btn-secondary" id="wizardCancel">Cancel</button>
+      <button class="btn-primary" id="wizardConfirm">Calculate →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Steps modal ────────────────────────────────────────── -->
+<div class="modal modal--steps" id="stepsModal" role="dialog" aria-modal="true" aria-labelledby="stepsModalTitle" hidden>
+  <div class="modal__inner">
+    <div class="modal__header">
+      <h2 class="modal__title" id="stepsModalTitle">How did I get this?</h2>
+      <button class="modal__close" id="stepsModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body" id="stepsModalBody"></div>
+    <div class="modal__footer">
+      <button class="btn-secondary" id="stepsClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Welcome overlay ────────────────────────────────────── -->
+<div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" hidden>
+  <div class="welcome-overlay__card">
+    <div class="welcome-overlay__emoji" aria-hidden="true">🎓</div>
+    <h1 class="welcome-overlay__title" id="welcomeTitle">Welcome to GED Math Calculator!</h1>
+    <p class="welcome-overlay__intro">Styled like a <strong>TI-84 Plus CE</strong> — built for GED students.</p>
+    <ul class="welcome-overlay__features">
+      <li><span class="welcome-feature__icon" aria-hidden="true">🔢</span><div><strong>Real TI-84 layout</strong> — same buttons, same order</div></li>
+      <li><span class="welcome-feature__icon" aria-hidden="true">💛</span><div><strong>2nd key</strong> — yellow key unlocks inverse trig, π, e^x</div></li>
+      <li><span class="welcome-feature__icon" aria-hidden="true">💡</span><div><strong>Instant help</strong> — press any button, see what it means</div></li>
+      <li><span class="welcome-feature__icon" aria-hidden="true">📚</span><div><strong>12 GED topics</strong> — fractions, %, algebra, geometry</div></li>
+    </ul>
+    <button class="btn-primary btn-primary--lg" id="welcomeClose">Let's Start Learning! →</button>
+  </div>
+</div>
+
+<!-- Math.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.3/math.min.js" crossorigin="anonymous"></script>
+<script src="js/calculator.js"></script>
+<script src="js/fractions.js"></script>
+<script src="js/steps.js"></script>
+<script src="js/history.js"></script>
+<script src="js/help-data.js"></script>
+<script src="js/help-panel.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
